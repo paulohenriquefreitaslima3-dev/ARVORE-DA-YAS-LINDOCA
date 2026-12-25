@@ -1,0 +1,907 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha Árvore de Natal 🎄 — Monte, enfeite e envie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde-esc:#062a1e;
+    --verde:#0d5133;
+    --verde-claro:#1f7a4d;
+    --dourado:#f3cf7a;
+    --dourado-esc:#d9a83f;
+    --vermelho:#d64545;
+    --vermelho-esc:#a92828;
+    --creme:#fff7ea;
+    --rosa:#f7b2c1;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Fredoka',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:
+      radial-gradient(1200px 700px at 50% -10%, #12684a 0%, transparent 60%),
+      linear-gradient(180deg,#083527 0%, #052119 60%, #031711 100%);
+    color:var(--creme);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  /* ---------- NEVE ---------- */
+  .snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+  .flake{position:absolute;top:-20px;border-radius:50%;background:#fff;opacity:.75;
+    animation:fall linear infinite;filter:blur(.2px)}
+  @keyframes fall{
+    0%{transform:translate3d(0,-20px,0)}
+    100%{transform:translate3d(40px,110vh,0)}
+  }
+  /* ---------- LAYOUT ---------- */
+  .screen{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:28px 18px 70px}
+  header.top{text-align:center;margin-bottom:26px}
+  .logo{font-size:clamp(30px,6vw,52px);font-weight:700;letter-spacing:.5px;
+    background:linear-gradient(90deg,#ffe9b0,#f3cf7a,#ffd98a);-webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 30px rgba(243,207,122,.25)}
+  .logo span{filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+  .sub{opacity:.85;font-size:16px;margin-top:6px}
+  .card{
+    background:linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.04));
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:22px;padding:24px;
+    box-shadow:0 20px 50px rgba(0,0,0,.35);
+    backdrop-filter:blur(6px);
+  }
+  h2{margin:0 0 6px;font-size:22px;color:var(--dourado)}
+  h3{margin:18px 0 10px;font-size:17px;color:var(--dourado)}
+  p.small{font-size:13.5px;opacity:.75;line-height:1.5}
+  label{display:block;font-size:14px;opacity:.9;margin:12px 0 5px}
+  input[type=text],textarea{
+    width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.2);
+    background:rgba(0,0,0,.28);color:var(--creme);font-family:inherit;font-size:15.5px;outline:none;
+    transition:.2s}
+  input[type=text]:focus,textarea:focus{border-color:var(--dourado);box-shadow:0 0 0 3px rgba(243,207,122,.18)}
+  textarea{min-height:110px;resize:vertical;line-height:1.55}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:linear-gradient(180deg,var(--vermelho),var(--vermelho-esc));
+    color:#fff;border:none;border-radius:999px;padding:13px 24px;font-family:inherit;
+    font-size:15.5px;font-weight:600;cursor:pointer;transition:.18s;
+    box-shadow:0 8px 20px rgba(169,40,40,.4)}
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+  .btn:active{transform:translateY(0)}
+  .btn.verde{background:linear-gradient(180deg,#1e9a63,#12724a);box-shadow:0 8px 20px rgba(18,114,74,.4)}
+  .btn.dourado{background:linear-gradient(180deg,var(--dourado),var(--dourado-esc));color:#4a3208;box-shadow:0 8px 20px rgba(217,168,63,.35)}
+  .btn.fantasma{background:rgba(255,255,255,.1);box-shadow:none;border:1px solid rgba(255,255,255,.2)}
+  .btn.mini{padding:8px 14px;font-size:13.5px}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .center{text-align:center}
+  /* ---------- HOME ---------- */
+  .code-\boxed{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+  #codeInput{
+    width:220px;text-align:center;font-size:32px;letter-spacing:14px;font-weight:700;
+    padding:14px 10px 14px 24px;text-transform:none}
+  .saved-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+  .saved-item{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;padding:10px 14px;font-size:14.5px}
+  .saved-item b{color:var(--dourado);letter-spacing:2px}
+  .divider{display:flex;align-items:center;gap:14px;margin:26px 0 14px;opacity:.6;font-size:13px}
+  .divider::before,.divider::after{content:"";height:1px;background:rgba(255,255,255,.25);flex:1}
+  /* ---------- CONSTRUTOR ---------- */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:880px){.grid2{grid-template-columns:1fr}}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chip{
+    background:rgba(0,0,0,.3);border:1.5px solid rgba(255,255,255,.18);color:var(--creme);
+    border-radius:999px;padding:9px 14px;font-family:inherit;font-size:14px;cursor:pointer;transition:.15s;
+    display:flex;align-items:center;gap:7px}
+  .chip:hover{border-color:var(--dourado)}
+  .chip.on{background:linear-gradient(180deg,var(--dourado),var(--dourado-esc));color:#4a3208;font-weight:600;border-color:transparent}
+  .drop{
+    margin-top:14px;border:2px dashed rgba(243,207,122,.5);border-radius:16px;
+    padding:22px;text-align:center;cursor:pointer;background:rgba(0,0,0,.18);transition:.2s;font-size:14.5px}
+  .drop:hover{background:rgba(243,207,122,.1);border-color:var(--dourado)}
+  .count-pill{display:inline-block;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.18);
+    border-radius:999px;padding:6px 14px;font-size:13.5px;margin-top:12px}
+  .count-pill b{color:var(--dourado)}
+  .count-pill.full{border-color:var(--vermelho);color:#ffb3b3}
+  .list{display:flex;flex-direction:column;gap:10px;margin-top:12px;max-height:420px;overflow:auto;padding-right:4px}
+  .item-card{
+    display:flex;gap:12px;align-items:center;background:rgba(0,0,0,.28);
+    border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 12px;animation:pop .3s ease}
+  @keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+  .item-thumb{width:52px;height:52px;border-radius:10px;flex:none;background-size:cover;background-position:center;
+    display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid rgba(255,255,255,.25)}
+  .item-info{flex:1;min-width:0}
+  .item-info .t{font-size:14px;font-weight:600;color:var(--dourado)}
+  .item-info .d{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .icon-btn{background:rgba(255,255,255,.1);border:none;color:#fff;border-radius:9px;width:34px;height:34px;
+    cursor:pointer;font-size:15px;transition:.15s}
+  .icon-btn:hover{background:rgba(255,255,255,.24)}
+  .icon-btn.del:hover{background:var(--vermelho)}
+  .empty{opacity:.6;font-size:14px;text-align:center;padding:22px 8px;border:1px dashed rgba(255,255,255,.2);border-radius:14px}
+  /* ---------- ÁRVORE ---------- */
+  .tree-stage{position:relative;width:100%;max-width:400px;margin:0 auto;aspect-ratio:320/400}
+  .tree-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .light{animation:tw 1.5s infinite alternate}
+  @keyframes tw{from{opacity:.3}to{opacity:1}}
+  .star-g{transform-origin:160px 14px;animation:spin 6s ease-in-out infinite alternate}
+  @keyframes spin{from{transform:rotate(-8deg) scale(1)}to{transform:rotate(8deg) scale(1.07)}}
+  .ornament{
+    position:absolute;transform:translate(-50%,-50%);width:31px;height:31px;border-radius:50%;
+    border:2.5px solid #ffe6a8;background-size:cover;background-position:center;
+    box-shadow:0 3px 8px rgba(0,0,0,.5), inset 0 -4px 8px rgba(0,0,0,.25);
+    cursor:pointer;padding:0;font-size:14px;display:flex;align-items:center;justify-content:center;
+    transition:transform .18s ease, box-shadow .18s;animation:ornIn .45s backwards}
+  @keyframes ornIn{from{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-40deg)}}
+  .ornament:hover{transform:translate(-50%,-50%) scale(1.28);z-index:5;box-shadow:0 6px 16px rgba(0,0,0,.6),0 0 14px rgba(255,230,168,.7)}
+  .ornament::after{content:"";position:absolute;top:-6px;width:7px;height:7px;border-radius:50%;
+    background:#e9d9a8;border:1px solid #9a8b57}
+  .tree-caption{text-align:center;margin-top:6px;font-size:14px;opacity:.8}
+  /* ---------- CAIXA ---------- */
+  .box-scene{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 0 10px;min-height:340px}
+  .gift{position:relative;width:270px;height:230px;cursor:pointer;transition:.4s}
+  .gift:hover{transform:translateY(-6px)}
+  .gift .body{
+    position:absolute;left:0;top:70px;width:270px;height:160px;border-radius:8px;
+    background:linear-gradient(160deg,#e04a4f,#a92828 70%);
+    box-shadow:0 26px 44px rgba(0,0,0,.5), inset 0 -14px 26px rgba(0,0,0,.3);
+    overflow:hidden}
+  .gift .body::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:46px;transform:translateX(-50%);
+    background:linear-gradient(90deg,#e8c269,#ffe9b0,#d9a83f)}
+  .gift .lid{
+    position:absolute;left:-9px;top:6px;width:288px;height:76px;border-radius:10px 10px 5px 5px;z-index:4;
+    background:linear-gradient(160deg,#ef5b60,#bb3136);
+    box-shadow:0 12px 26px rgba(0,0,0,.45), inset 0 -8px 16px rgba(0,0,0,.25);
+    transition:transform .8s cubic-bezier(.5,-.2,.3,1.4), opacity .5s .4s}
+  .gift .lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:46px;transform:translateX(-50%);
+    background:linear-gradient(90deg,#e8c269,#ffe9b0,#d9a83f)}
+  .bow{position:absolute;left:50%;top:-26px;transform:translateX(-50%);width:120px;height:56px;z-index:5}
+  .bow i{position:absolute;width:56px;height:44px;border:9px solid #f3cf7a;border-radius:50% 50% 50% 10%;top:6px}
+  .bow i:first-child{left:2px;transform:rotate(-24deg)}
+  .bow i:nth-child(2){right:2px;transform:rotate(24deg) scaleX(-1)}
+  .bow b{position:absolute;left:50%;top:20px;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#ffe9b0,#d9a83f);box-shadow:0 3px 8px rgba(0,0,0,.4)}
+  .gift .tag{
+    position:absolute;left:50%;bottom:-46px;transform:translateX(-50%);white-space:nowrap;
+    background:var(--creme);color:#6b4a12;font-family:'Caveat',cursive;font-size:22px;font-weight:700;
+    padding:4px 18px;border-radius:8px;box-shadow:0 6px 14px rgba(0,0,0,.4);z-index:6}
+  .gift.open .lid{transform:translateY(-140px) rotate(-16deg);opacity:0}
+  .gift.open .body{animation:boxOut .6s .55s forwards}
+  @keyframes boxOut{to{opacity:0;transform:scale(.8) translateY(30px)}}
+  .tap-hint{margin-top:64px;text-align:center;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+  /* ---------- CÓDIGO ---------- */
+  .big-code{
+    font-size:clamp(44px,12vw,86px);font-weight:700;letter-spacing:16px;color:var(--dourado);
+    text-shadow:0 0 34px rgba(243,207,122,.45);padding:10px 0 4px;padding-left:16px}
+  .envelope{
+    background:linear-gradient(160deg,#fff7ea,#ffe9c9);color:#5b3f10;border-radius:18px;padding:22px;
+    box-shadow:0 20px 44px rgba(0,0,0,.4);text-align:center}
+  .envelope .to{font-family:'Caveat',cursive;font-size:30px;font-weight:700}
+  /* ---------- MODAL ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(2,14,10,.82);z-index:50;display:flex;
+    align-items:center;justify-content:center;padding:20px;animation:fade .25s}
+  @keyframes fade{from{opacity:0}}
+  .modal{
+    background:linear-gradient(165deg,#0f4a34,#083124);border:1px solid rgba(243,207,122,.35);
+    border-radius:22px;max-width:520px;width:100%;max-height:86vh;overflow:auto;padding:26px;
+    position:relative;box-shadow:0 30px 70px rgba(0,0,0,.6);animation:pop .3s}
+  .modal .x{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.12);border:none;color:#fff;
+    width:36px;height:36px;border-radius:50%;font-size:19px;cursor:pointer}
+  .modal .x:hover{background:var(--vermelho)}
+  .modal h4{margin:0 0 4px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--dourado)}
+  .modal img{width:100%;border-radius:14px;display:block;box-shadow:0 12px 26px rgba(0,0,0,.45)}
+  .caption{font-family:'Caveat',cursive;font-size:25px;text-align:center;margin-top:10px;color:#ffe9c9}
+  .letter{
+    background:#fff7ea;color:#4a3a1c;border-radius:14px;padding:20px 20px 16px;margin-top:12px;
+    font-family:'Caveat',cursive;font-size:23px;line-height:1.55;box-shadow:inset 0 0 40px rgba(217,168,63,.18);
+    white-space:pre-wrap;position:relative}
+  .letter::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--vermelho);border-radius:14px 0 0 14px}
+  .sig{display:block;text-align:right;margin-top:14px;font-size:26px;color:#8a5a12}
+  .secret-wrap{position:relative;margin-top:12px}
+  .secret-wrap.hidden .secret-txt{filter:blur(9px);user-select:none;pointer-events:none;opacity:.75}
+  .reveal-btn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:rgba(4,26,19,.35);border:none;color:var(--dourado);font-family:inherit;font-size:16px;cursor:pointer}
+  .reveal-btn:hover{background:rgba(4,26,19,.15)}
+  .badge{display:inline-block;font-size:12px;padding:4px 11px;border-radius:999px;
+    background:rgba(243,207,122,.2);color:var(--dourado);border:1px solid rgba(243,207,122,.4);margin-bottom:8px}
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);z-index:99;
+    background:#0f4a34;border:1px solid var(--dourado);color:var(--creme);padding:13px 22px;border-radius:999px;
+    font-size:14.5px;opacity:0;transition:.3s;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .card-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+  .name-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .name-tags .tg{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:8px 14px;font-size:14px}
+  .name-tags .tg span{color:var(--dourado);font-family:'Caveat',cursive;font-size:20px}
+  .hr{height:1px;background:rgba(255,255,255,.14);margin:18px 0}
+  footer{text-align:center;font-size:12.5px;opacity:.5;padding:20px}
+</style>
+</head>
+<body>
+
+<div class="snow" id="snow"></div>
+
+<!-- ============ TELA INICIAL ============ -->
+<section class="screen" id="screen-home">
+  <header class="top">
+    <div class="logo"><span>🎄</span> Minha Árvore de Natal <span>🎄</span></div>
+    <div class="sub">Monte sua árvore, enfeite com até 15 lembranças e surpreenda alguém com uma caixinha cheia de afeto.</div>
+  </header>
+
+  <div class="card center" style="max-width:560px;margin:0 auto">
+    <h2>📬 Já recebeu uma caixinha?</h2>
+    <p class="small">Digite o código de 5 dígitos para abrir a árvore que fizeram para você.</p>
+    <div class="code-box">
+      <input type="text" id="codeInput" inputmode="numeric" maxlength="5" placeholder="00000" autocomplete="off">
+      <button class="btn dourado" id="openCodeBtn">Abrir caixinha 🎁</button>
+    </div>
+    <p class="small" id="codeErr" style="color:#ff9c9c;min-height:18px"></p>
+
+    <div class="divider">ou</div>
+
+    <div class="row" style="justify-content:center">
+      <button class="btn verde" id="newTreeBtn">✨ Montar minha árvore</button>
+      <label class="btn fantasma" style="cursor:pointer;margin:0">
+        📥 Importar caixinha (arquivo)
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </label>
+    </div>
+  </div>
+
+  <div class="card" style="max-width:560px;margin:22px auto 0" id="savedCard" hidden>
+    <h2>🗂️ Suas árvores salvas aqui</h2>
+    <div class="saved-list" id="savedList"></div>
+  </div>
+
+  <footer>Feito com carinho natalino · as caixinhas ficam salvas neste navegador</footer>
+</section>
+
+<!-- ============ CONSTRUTOR ============ -->
+<section class="screen" id="screen-build" hidden>
+  <header class="top">
+    <div class="logo" style="font-size:clamp(24px,5vw,38px)"><span>🎄</span> Monte sua árvore</div>
+  </header>
+
+  <div class="grid2">
+    <!-- ESQUERDA: formulário -->
+    <div class="card">
+      <h2>1️⃣ Para quem é?</h2>
+      <label>Nome de quem vai receber</label>
+      <input type="text" id="inPara" placeholder="Ex.: Ana, Vó Lúcia, Meu melhor amigo…">
+      <label>Nome de quem enviou (remetente)</label>
+      <input type="text" id="inDe" placeholder="Ex.: Felipe">
+
+      <div class="hr"></div>
+
+      <h2>2️⃣ Escolha o tipo de enfeite</h2>
+      <div class="chips" id="chips"></div>
+
+      <!-- área de fotos -->
+      <div id="areaFoto">
+        <div class="drop" id="dropZone">
+          📸 <b>Selecione várias fotos de uma vez</b><br>
+          <span style="opacity:.75;font-size:13px">cada foto vira uma bolinha na árvore</span>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" multiple hidden>
+        <p class="small" id="photoHint" style="text-align:center;margin:8px 0 0">Nenhuma foto escolhida ainda.</p>
+      </div>
+
+      <!-- área de texto -->
+      <div id="areaTexto" hidden>
+        <label id="labelTexto">Escreva aqui</label>
+        <textarea id="inTexto" placeholder="Escreva sua mensagem…"></textarea>
+        <label>Assinatura (quem enviou)</label>
+        <input type="text" id="inSig" placeholder="Com carinho, …">
+      </div>
+
+      <div class="center" style="margin-top:16px">
+        <button class="btn verde" id="addBtn">➕ Adicionar na árvore</button>
+      </div>
+
+      <div class="center">
+        <span class="count-pill" id="countPill">Enfeites: <b>0</b> / 15</span>
+      </div>
+    </div>
+
+    <!-- DIREITA: prévia -->
+    <div class="card">
+      <div class="card-title">
+        <h2 style="margin:0">3️⃣ Sua árvore</h2>
+        <button class="btn fantasma mini" id="previewBoxBtn">🎁 Ver a caixinha</button>
+      </div>
+      <p class="small">Clique num enfeite para ver como fica. Quando terminar, gere o código.</p>
+
+      <div class="tree-stage" id="treePreview"></div>
+      <div class="tree-caption" id="treeCaption">Sua árvore está esperando enfeites…</div>
+
+      <div class="hr"></div>
+
+      <h3 style="margin-top:0">Lista de enfeites</h3>
+      <div class="list" id="itemList"><div class="empty">Nada por aqui ainda. Adicione fotos, cartinhas, lembranças…</div></div>
+
+      <div class="row" style="margin-top:18px">
+        <button class="btn dourado" id="genCodeBtn" style="flex:1">🔑 Gerar código e enviar</button>
+        <button class="btn fantasma" id="backHomeBtn">← Início</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÓDIGO GERADO ============ -->
+<section class="screen" id="screen-code" hidden>
+  <header class="top">
+    <div class="logo" style="font-size:clamp(24px,5vw,38px)">Sua caixinha está pronta 🎁</div>
+  </header>
+
+  <div class="envelope" style="max-width:600px;margin:0 auto">
+    <div style="font-size:14px;letter-spacing:2px;text-transform:uppercase;opacity:.7">Código da árvore</div>
+    <div class="big-code" id="bigCode">00000</div>
+    <div class="to" id="envelopeTo">Para: —</div>
+    <div style="font-family:'Caveat',cursive;font-size:22px" id="envelopeFrom">De: —</div>
+    <p class="small" style="color:#6b4a12;opacity:.85">
+      Envie este código de 5 dígitos para quem vai receber. Na tela inicial do site,
+      basta digitar o código e a caixinha aparece. 🎄
+    </p>
+    <div class="row" style="justify-content:center;margin-top:6px">
+      <button class="btn" id="copyCodeBtn">📋 Copiar código</button>
+      <label class="btn verde" style="cursor:pointer;margin:0">⬇️ Baixar caixinha (.json)
+        <input type="file" id="dlFile" hidden>
+      </label>
+      <button class="btn dourado" id="viewAsRecipientBtn">👀 Ver como quem recebe</button>
+      <button class="btn fantasma" id="editAgainBtn">✏️ Continuar editando</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISUALIZADOR (CAIXA + ÁRVORE) ============ -->
+<section class="screen" id="screen-view" hidden>
+  <div id="boxPhase" class="box-scene">
+    <div class="gift" id="gift">
+      <div class="lid"><div class="bow"><i></i><i></i><b></b></div></div>
+      <div class="body"></div>
+      <div class="tag" id="giftTag">Para: —</div>
+    </div>
+    <div class="tap-hint">👆 toque para abrir a caixinha</div>
+  </div>
+
+  <div id="treePhase" hidden>
+    <header class="top">
+      <div class="logo" style="font-size:clamp(24px,5vw,40px)">🎄 Uma árvore para você 🎄</div>
+      <div class="name-tags center" style="justify-content:center">
+        <div class="tg">De: <span id="viewDe">—</span></div>
+        <div class="tg">Para: <span id="viewPara">—</span></div>
+      </div>
+    </header>
+
+    <div class="card" style="max-width:560px;margin:0 auto">
+      <p class="small center" style="margin-top:0">Toque em cada bolinha para revelar o enfeite escondido nela ✨</p>
+      <div class="tree-stage" id="treeView"></div>
+      <div class="tree-caption" id="viewCaption"></div>
+      <div class="hr"></div>
+      <div class="row" style="justify-content:center">
+        <button class="btn fantasma" id="closeViewBtn">← Voltar ao início</button>
+        <label class="btn verde" style="cursor:pointer;margin:0">⬇️ Baixar esta caixinha
+          <input type="file" id="dlFile2" hidden>
+        </label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" hidden>
+  <div class="modal">
+    <button class="x" id="closeModal">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= DADOS ================= */
+const TYPES = {
+  foto:        {label:'Foto',            icon:'📷', color:'#d64545'},
+  foto_legenda:{label:'Foto + legenda',  icon:'🖼️', color:'#e08b2c'},
+  cartinha:    {label:'Cartinha',        icon:'✉️', color:'#9b59b6'},
+  lembranca:   {label:'Lembrança',       icon:'📖', color:'#3498db'},
+  promessa:    {label:'Promessa',        icon:'🌟', color:'#2ecc71'},
+  segredo:     {label:'É segredo',       icon:'🤫', color:'#4a5b6b'}
+};
+const PHOTO_TYPES = ['foto','foto_legenda'];
+const TEXT_LABEL = {
+  cartinha:'Escreva sua cartinha / frase',
+  lembranca:'Conte uma lembrança inesquecível',
+  promessa:'Escreva sua promessa',
+  segredo:'Escreva o segredo (só quem abrir vai ver)'
+};
+
+/* posições das 15 bolinhas na árvore (%) */
+const POS = [
+  {x:50,   y:15},   {x:42.2, y:26.25},{x:57.8, y:26.25},
+  {x:39.4, y:42.5}, {x:50,   y:42.5}, {x:60.6, y:42.5},
+  {x:36.9, y:61.25},{x:45.6, y:61.25},{x:54.4, y:61.25},{x:63.1, y:61.25},
+  {x:29.7, y:70.5}, {x:39.7, y:70.5}, {x:50,   y:70.5}, {x:60.3, y:70.5},{x:70.3, y:70.5}
+];
+
+const TREE_SVG = `
+<svg class="tree-svg" viewBox="0 0 320 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="folha" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a8f5d"/><stop offset="1" stop-color="#0c4b31"/>
+    </linearGradient>
+    <linearGradient id="tronco" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8b5a2b"/><stop offset="1" stop-color="#5e3a19"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="160" cy="352" rx="105" ry="16" fill="#04231a" opacity=".65"/>
+  <rect x="143" y="292" width="34" height="56" rx="5" fill="url(#tronco)"/>
+  <g class="star-g">
+    <path d="M160 -2 L167 11 L181 12 L170 21 L174 35 L160 27 L146 35 L150 21 L139 12 L153 11 Z"
+          fill="#ffd76e" stroke="#e0a93a" stroke-width="1.5"/>
+  </g>
+  <polygon points="160,25 110,120 210,120" fill="url(#folha)" stroke="#0a3d27" stroke-width="2"/>
+  <polygon points="160,85 95,195 225,195" fill="url(#folha)" stroke="#0a3d27" stroke-width="2"/>
+  <polygon points="160,160 65,300 255,300" fill="url(#folha)" stroke="#0a3d27" stroke-width="2"/>
+  <g fill="#ffe9a8">
+    <circle cx="150" cy="60"  r="4" class="light" style="animation-delay:0s"/>
+    <circle cx="174" cy="78"  r="4" class="light" style="animation-delay:.2s"/>
+    <circle cx="135" cy="102" r="4" class="light" style="animation-delay:.45s"/>
+    <circle cx="186" cy="104" r="4" class="light" style="animation-delay:.7s"/>
+    <circle cx="140" cy="142" r="4" class="light" style="animation-delay:.15s"/>
+    <circle cx="181" cy="144" r="4" class="light" style="animation-delay:.55s"/>
+    <circle cx="122" cy="176" r="4" class="light" style="animation-delay:.85s"/>
+    <circle cx="200" cy="178" r="4" class="light" style="animation-delay:.3s"/>
+    <circle cx="116" cy="234" r="4" class="light" style="animation-delay:.6s"/>
+    <circle cx="205" cy="236" r="4" class="light" style="animation-delay:.95s"/>
+    <circle cx="96"  cy="274" r="4" class="light" style="animation-delay:.35s"/>
+    <circle cx="226" cy="276" r="4" class="light" style="animation-delay:.75s"/>
+  </g>
+</svg>`;
+
+/* ================= ESTADO ================= */
+let currentTree = null;   // em edição
+let viewerTree  = null;   // sendo visualizado
+let currentType = 'foto';
+
+const $ = s => document.querySelector(s);
+const KEY = 'arvore_natal_v1';
+
+function loadAll(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+function saveAll(o){ localStorage.setItem(KEY, JSON.stringify(o)); }
+function saveTree(t){
+  const all = loadAll();
+  all[t.code] = t;
+  try{ saveAll(all); return true; }
+  catch(e){ toast('⚠️ Memória cheia! Remova algumas fotos ou enfeites.'); return false; }
+}
+function getTree(code){ return loadAll()[code] || null; }
+function newCode(){
+  const all = loadAll(); let c;
+  do{ c = String(Math.floor(10000 + Math.random()*90000)); }while(all[c]);
+  return c;
+}
+function uid(){ return Math.random().toString(36).slice(2,9); }
+function esc(s){ return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* ================= TELAS ================= */
+function show(id){
+  ['screen-home','screen-build','screen-code','screen-view'].forEach(s=>{
+    $('#'+s).hidden = (s!==id);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ================= TOAST ================= */
+let toastT;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('show'), 3200);
+}
+
+/* ================= NEVE ================= */
+(function snow(){
+  const box = $('#snow');
+  for(let i=0;i<44;i++){
+    const f = document.createElement('div');
+    f.className='flake';
+    const s = 3 + Math.random()*6;
+    f.style.width = f.style.height = s+'px';
+    f.style.left = (Math.random()*100)+'vw';
+    f.style.animationDuration = (7 + Math.random()*11)+'s';
+    f.style.animationDelay = (-Math.random()*16)+'s';
+    f.style.opacity = .35 + Math.random()*.5;
+    box.appendChild(f);
+  }
+})();
+
+/* ================= RENDER DA ÁRVORE ================= */
+function renderTree(stage, items, interactive){
+  stage.innerHTML = TREE_SVG;
+  items.forEach((it,i)=>{
+    const p = POS[i] || {x:50,y:50};
+    const t = TYPES[it.type];
+    const b = document.createElement('button');
+    b.className='ornament';
+    b.style.left = p.x+'%';
+    b.style.top  = p.y+'%';
+    b.style.animationDelay = (i*0.07)+'s';
+    b.title = t.label;
+    if(it.photo){
+      b.style.backgroundImage = `url("${it.photo}")`;
+    }else{
+      b.style.background = `radial-gradient(circle at 32% 28%, ${t.color}, ${shade(t.color,-35)})`;
+      b.textContent = t.icon;
+    }
+    if(interactive){ b.onclick = ()=>openItem(it); }
+    else{ b.style.cursor='pointer'; b.onclick = ()=>openItem(it); }
+    stage.appendChild(b);
+  });
+}
+function shade(hex, pct){
+  const n = parseInt(hex.slice(1),16);
+  let r=(n>>16)+pct, g=((n>>8)&255)+pct, b=(n&255)+pct;
+  r=Math.max(0,Math.min(255,r)); g=Math.max(0,Math.min(255,g)); b=Math.max(0,Math.min(255,b));
+  return '#'+((r<<16)|(g<<8)|b).toString(16).padStart(6,'0');
+}
+
+/* ================= MODAL ================= */
+function openModal(html){
+  $('#modalBody').innerHTML = html;
+  $('#overlay').hidden = false;
+  document.body.style.overflow='hidden';
+}
+function closeModal(){ $('#overlay').hidden = true; document.body.style.overflow=''; }
+$('#closeModal').onclick = closeModal;
+$('#overlay').onclick = e=>{ if(e.target.id==='overlay') closeModal(); };
+
+function openItem(it){
+  const t = TYPES[it.type];
+  let html = `<span class="badge">${t.icon} ${t.label}</span>`;
+
+  if(it.type==='foto'){
+    html += `<img src="${it.photo}" alt="foto">`;
+    if(it.caption) html += `<div class="caption">${esc(it.caption)}</div>`;
+  }
+  else if(it.type==='foto_legenda'){
+    html += `<img src="${it.photo}" alt="foto">`;
+    html += `<div class="caption">${esc(it.caption) || '<span style="opacity:.5">sem legenda</span>'}</div>`;
+  }
+  else{
+    const seg = it.type==='segredo';
+    html += `<div class="secret-wrap ${seg?'hidden':''}" id="secWrap">
+        <div class="letter secret-txt">${esc(it.text) || '…'}${
+          it.sig ? `<span class="sig">Com carinho,\n${esc(it.sig)}</span>` : ''
+        }</div>
+        ${seg?'<button class="reveal-btn" id="revealBtn">🤫 Toque para revelar o segredo</button>':''}
+      </div>`;
+  }
+  openModal(html);
+  const rb = $('#revealBtn');
+  if(rb) rb.onclick = ()=>{ $('#secWrap').classList.remove('hidden'); rb.remove(); };
+}
+
+/* ================= CONSTRUTOR ================= */
+function buildChips(){
+  const box = $('#chips'); box.innerHTML='';
+  Object.entries(TYPES).forEach(([k,v])=>{
+    const b = document.createElement('button');
+    b.className = 'chip'+(k===currentType?' on':'');
+    b.innerHTML = `${v.icon} ${v.label}`;
+    b.onclick = ()=>{ currentType=k; buildChips(); syncForm(); };
+    box.appendChild(b);
+  });
+}
+function syncForm(){
+  const isPhoto = PHOTO_TYPES.includes(currentType);
+  $('#areaFoto').hidden = !isPhoto;
+  $('#areaTexto').hidden = isPhoto;
+  if(!isPhoto){
+    $('#labelTexto').textContent = TEXT_LABEL[currentType];
+    $('#inTexto').placeholder = TEXT_LABEL[currentType]+'…';
+    $('#inSig').value = $('#inDe').value.trim();
+  }
+}
+function isFull(){ return currentTree.items.length >= 15; }
+
+function refreshCount(){
+  const n = currentTree.items.length;
+  const pill = $('#countPill');
+  pill.innerHTML = `Enfeites: <b>${n}</b> / 15`;
+  pill.classList.toggle('full', n>=15);
+  $('#treeCaption').textContent = n===0
+    ? 'Sua árvore está esperando enfeites…'
+    : `${n} enfeite${n>1?'s':''} na árvore · faltam ${15-n} para completar`;
+  $('#addBtn').disabled = isFull();
+}
+
+function refreshList(){
+  const box = $('#itemList');
+  if(!currentTree.items.length){
+    box.innerHTML = '<div class="empty">Nada por aqui ainda. Adicione fotos, cartinhas, lembranças…</div>';
+    return;
+  }
+  box.innerHTML = '';
+  currentTree.items.forEach(it=>{
+    const t = TYPES[it.type];
+    const d = document.createElement('div');
+    d.className='item-card';
+    const thumb = it.photo
+      ? `<div class="item-thumb" style="background-image:url('${it.photo}')"></div>`
+      : `<div class="item-thumb" style="background:${t.color}22;border-color:${t.color}">${t.icon}</div>`;
+    let desc = '';
+    if(PHOTO_TYPES.includes(it.type)) desc = it.caption || 'foto sem legenda';
+    else desc = (it.text||'').replace(/\n/g,' ');
+    d.innerHTML = `${thumb}
+      <div class="item-info">
+        <div class="t">${t.icon} ${t.label}</div>
+        <div class="d">${esc(desc)}</div>
+      </div>
+      <button class="icon-btn" title="Editar">✏️</button>
+      <button class="icon-btn del" title="Remover">🗑️</button>`;
+    const [edit,del] = d.querySelectorAll('.icon-btn');
+    edit.onclick = ()=>editItem(it);
+    del.onclick = ()=>{
+      currentTree.items = currentTree.items.filter(x=>x.id!==it.id);
+      renderTree($('#treePreview'), currentTree.items, true);
+      refreshList(); refreshCount();
+      toast('Enfeite removido da árvore');
+    };
+    box.appendChild(d);
+  });
+}
+
+function editItem(it){
+  if(PHOTO_TYPES.includes(it.type)){
+    openModal(`<h4>${TYPES[it.type].icon} ${TYPES[it.type].label}</h4>
+      <img src="${it.photo}">
+      <label style="display:block;margin-top:12px">Legenda</label>
+      <input type="text" id="edCap" value="${esc(it.caption||'')}" style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.2);background:rgba(0,0,0,.28);color:#fff;font-family:inherit;font-size:15px">
+      <div class="row" style="margin-top:16px">
+        <button class="btn verde" id="edSave">Salvar</button>
+        <button class="btn fantasma" onclick="closeModal()">Cancelar</button>
+      </div>`);
+    $('#edSave').onclick = ()=>{
+      it.caption = $('#edCap').value.trim();
+      closeModal(); refreshList();
+      renderTree($('#treePreview'), currentTree.items, true);
+      toast('Legenda atualizada ✨');
+    };
+  }else{
+    openModal(`<h4>${TYPES[it.type].icon} Editar ${TYPES[it.type].label}</h4>
+      <label style="display:block;margin-top:8px">Texto</label>
+      <textarea id="edTxt">${esc(it.text)}</textarea>
+      <label>Assinatura (quem enviou)</label>
+      <input type="text" id="edSig" value="${esc(it.sig||'')}" style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.2);background:rgba(0,0,0,.28);color:#fff;font-family:inherit;font-size:15px">
+      <div class="row" style="margin-top:16px">
+        <button class="btn verde" id="edSave2">Salvar</button>
+        <button class="btn fantasma" onclick="closeModal()">Cancelar</button>
+      </div>`);
+    $('#edSave2').onclick = ()=>{
+      it.text = $('#edTxt').value.trim();
+      it.sig  = $('#edSig').value.trim();
+      closeModal(); refreshList();
+      renderTree($('#treePreview'), currentTree.items, true);
+      toast('Atualizado ✨');
+    };
+  }
+}
+window.closeModal = closeModal;
+
+/* ---- fotos ---- */
+function compress(file, max=900, q=.72){
+  return new Promise((res,rej)=>{
+    const r = new FileReader();
+    r.onerror = rej;
+    r.onload = ()=>{
+      const img = new Image();
+      img.onerror = rej;
+      img.onload = ()=>{
+        let {width:w, height:h} = img;
+        if(w>h && w>max){ h = Math.round(h*max/w); w = max; }
+        else if(h>=max && h>max){ w = Math.round(w*max/h); h = max; }
+        const c = document.createElement('canvas');
+        c.width=w; c.height=h;
+        c.getContext('2d').drawImage(img,0,0,w,h);
+        res(c.toDataURL('image/jpeg',q));
+      };
+      img.src = r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+
+async function addFiles(fileList){
+  const files = [...fileList].filter(f=>f.type.startsWith('image/'));
+  if(!files.length) return;
+  let added = 0;
+  $('#photoHint').textContent = '⏳ Processando fotos…';
+  for(const f of files){
+    if(isFull()){ toast('🚫 Atingiu o limite de 15 enfeites!'); break; }
+    try{
+      const url = await compress(f);
+      currentTree.items.push({
+        id:uid(), type:currentType==='foto_legenda'?'foto_legenda':'foto',
+        photo:url, caption:''
+      });
+      added++;
+    }catch(e){ /* ignora arquivo ruim */ }
+  }
+  $('#photoHint').textContent = added
+    ? `✅ ${added} foto${added>1?'s':''} adicionada${added>1?'s':''} como bolinha${added>1?'s':''} na árvore!`
+    : 'Não foi possível ler essas imagens.';
+  renderTree($('#treePreview'), currentTree.items, true);
+  refreshList(); refreshCount();
+}
+
+/* ---- texto ---- */
+function addText(){
+  if(isFull()){ toast('🚫 Atingiu o limite de 15 enfeites!'); return; }
+  const txt = $('#inTexto').value.trim();
+  if(!txt){ toast('✏️ Escreva o conteúdo antes de adicionar.'); $('#inTexto').focus(); return; }
+  currentTree.items.push({
+    id:uid(), type:currentType, text:txt, sig:$('#inSig').value.trim()
+  });
+  $('#inTexto').value='';
+  renderTree($('#treePreview'), currentTree.items, true);
+  refreshList(); refreshCount();
+  toast('Enfeite adicionado na árvore 🎄');
+}
+
+$('#addBtn').onclick = ()=>{
+  if(PHOTO_TYPES.includes(currentType)) $('#fileInput').click();
+  else addText();
+};
+$('#dropZone').onclick = ()=>$('#fileInput').click();
+$('#fileInput').onchange = e=>{ addFiles(e.target.files); e.target.value=''; };
+
+$('#inDe').oninput = ()=>{ currentTree.de = $('#inDe').value; if(!PHOTO_TYPES.includes(currentType)) $('#inSig').placeholder = 'Com carinho, '+($('#inDe').value.trim()||'…'); };
+$('#inPara').oninput = ()=>{ currentTree.para = $('#inPara').value; };
+
+$('#backHomeBtn').onclick = ()=>{ persistDraft(); show('screen-home'); renderSaved(); };
+$('#previewBoxBtn').onclick = ()=>{ persistDraft(); openViewer(currentTree, true); };
+
+function persistDraft(){
+  if(currentTree && currentTree.code && currentTree.items.length) saveTree(currentTree);
+}
+function newTree(){
+  currentTree = {code:null, de:'', para:'', items:[]};
+  $('#inDe').value=''; $('#inPara').value=''; $('#inTexto').value='';
+  $('#photoHint').textContent='Nenhuma foto escolhida ainda.';
+  currentType='foto'; buildChips(); syncForm();
+  renderTree($('#treePreview'), [], true);
+  refreshList(); refreshCount();
+  show('screen-build');
+}
+$('#newTreeBtn').onclick = newTree;
+
+/* ---- gerar código ---- */
+$('#genCodeBtn').onclick = ()=>{
+  const de = $('#inDe').value.trim(), para = $('#inPara').value.trim();
+  if(!para){ toast('Informe para quem é a caixinha 🎁'); $('#inPara').focus(); return; }
+  if(!de){ toast('Informe quem está enviando ✍️'); $('#inDe').focus(); return; }
+  if(!currentTree.items.length){ toast('Adicione pelo menos 1 enfeite à árvore 🎄'); return; }
+  if(!currentTree.code) currentTree.code = newCode();
+  currentTree.de = de; currentTree.para = para;
+  if(!saveTree(currentTree)) return;
+  $('#bigCode').textContent = currentTree.code;
+  $('#envelopeTo').textContent = 'Para: '+para;
+  $('#envelopeFrom').textContent = 'De: '+de;
+  show('screen-code');
+  toast('Código gerado com sucesso! 🎉');
+};
+$('#copyCodeBtn').onclick = async ()=>{
+  const c = $('#bigCode').textContent;
+  try{ await navigator.clipboard.writeText(c); toast('Código '+c+' copiado! 📋'); }
+  catch(e){ toast('Código: '+c); }
+};
+$('#editAgainBtn').onclick = ()=>{ show('screen-build'); };
+$('#viewAsRecipientBtn').onclick = ()=>{ openViewer(currentTree, false); };
+
+/* ---- download / import ---- */
+function downloadTree(t){
+  const blob = new Blob([JSON.stringify(t,null,2)],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `caixinha-natal-${t.code}.json`;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+  toast('Caixinha baixada! Envie o arquivo + o código 🎁');
+}
+$('#dlFile').onchange = e=>{ if(e.target.files[0]) downloadTree(currentTree); e.target.value=''; };
+$('#dlFile2').onchange = e=>{ if(e.target.files[0] && viewerTree) downloadTree(viewerTree); e.target.value=''; };
+
+$('#importFile').onchange = e=>{
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = ()=>{
+    try{
+      const t = JSON.parse(r.result);
+      if(!t.code || !Array.isArray(t.items)) throw 0;
+      if(saveTree(t)){ toast('Caixinha importada! Abrindo… 🎁'); openViewer(t,false); }
+    }catch(err){ toast('Arquivo inválido 😕'); }
+  };
+  r.readAsText(f);
+  e.target.value='';
+};
+
+/* ================= VISUALIZADOR ================= */
+function openViewer(tree, isPreview){
+  viewerTree = tree;
+  $('#giftTag').textContent = 'Para: '+(tree.para||'alguém especial');
+  $('#viewDe').textContent = tree.de || '—';
+  $('#viewPara').textContent = tree.para || '—';
+  $('#viewCaption').textContent =
+    `${tree.items.length} enfeite${tree.items.length>1?'s':''} nessa árvore · `+
+    `feita com carinho por ${tree.de||'alguém'}`;
+  const g = $('#gift');
+  g.classList.remove('open');
+  $('#boxPhase').hidden = false;
+  $('#treePhase').hidden = true;
+  show('screen-view');
+  g.onclick = ()=>{
+    g.classList.add('open');
+    setTimeout(()=>{
+      $('#boxPhase').hidden = true;
+      $('#treePhase').hidden = false;
+      renderTree($('#treeView'), tree.items, true);
+      window.scrollTo({top:0,behavior:'smooth'});
+    }, 950);
+  };
+}
+$('#closeViewBtn').onclick = ()=>{ show('screen-home'); renderSaved(); };
+
+/* abrir por código */
+function tryOpenCode(){
+  const raw = $('#codeInput').value.replace(/\D/g,'');
+  $('#codeInput').value = raw;
+  if(raw.length!==5){ $('#codeErr').textContent='Digite os 5 dígitos do código.'; return; }
+  const t = getTree(raw);
+  if(!t){ $('#codeErr').textContent='Código não encontrado neste dispositivo 🙁 (confira os números)'; return; }
+  $('#codeErr').textContent='';
+  openViewer(t,false);
+}
+$('#openCodeBtn').onclick = tryOpenCode;
+$('#codeInput').addEventListener('keydown', e=>{ if(e.key==='Enter') tryOpenCode(); });
+$('#codeInput').addEventListener('input', e=>{ e.target.value = e.target.value.replace(/\D/g,'').slice(0,5); });
+
+/* lista de salvas */
+function renderSaved(){
+  const all = loadAll();
+  const codes = Object.keys(all);
+  $('#savedCard').hidden = codes.length===0;
+  const box = $('#savedList'); box.innerHTML='';
+  codes.forEach(c=>{
+    const t = all[c];
+    const d = document.createElement('div');
+    d.className='saved-item';
+    d.innerHTML = `<div><b>${c}</b> · ${esc(t.para||'sem nome')} <span style="opacity:.6">(${t.items.length} enfeites)</span></div>
+      <div class="row" style="gap:6px">
+        <button class="btn dourado mini">Abrir</button>
+        <button class="btn fantasma mini del">🗑️</button>
+      </div>`;
+    const [open,del] = d.querySelectorAll('button');
+    open.onclick = ()=>openViewer(t,false);
+    del.onclick = ()=>{
+      if(confirm('Apagar esta caixinha deste dispositivo?')){
+        const all = loadAll(); delete all[c]; saveAll(all); renderSaved();
+      }
+    };
+    box.appendChild(d);
+  });
+}
+
+/* ================= INÍCIO ================= */
+buildChips(); syncForm();
+renderSaved();
+</script>
+</body>
+</html>
